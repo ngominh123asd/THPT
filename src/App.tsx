@@ -20,6 +20,7 @@ import { EssayPage } from './features/essay/EssayPage';
 import { HomePage } from './features/home/HomePage';
 import { MistakesPage } from './features/mistakes/MistakesPage';
 import { PracticePage } from './features/practice/PracticePage';
+import { ThemeProvider } from './context/ThemeContext';
 import './App.css';
 
 const ROLE_ROUTES: Record<AuthRole, string> = {
@@ -109,15 +110,17 @@ function DashboardRoutes() {
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/dashboard/*" element={<DashboardRoutes />} />
-        <Route path="/teacher-dashboard" element={<RoleDashboardPlaceholder role="teacher" />} />
-        <Route path="/parent-dashboard" element={<RoleDashboardPlaceholder role="parent" />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </BrowserRouter>
+    <ThemeProvider defaultTheme="system">
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/dashboard/*" element={<DashboardRoutes />} />
+          <Route path="/teacher-dashboard" element={<RoleDashboardPlaceholder role="teacher" />} />
+          <Route path="/parent-dashboard" element={<RoleDashboardPlaceholder role="parent" />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }
 

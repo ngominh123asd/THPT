@@ -18,7 +18,7 @@ export function LearningStyleRadar({ traits }: { traits: Trait[] }) {
   const poly = traits.map((t, i) => point(i, n, t.value).join(",")).join(" ");
 
   return (
-    <div className="flex flex-col items-center gap-8 lg:flex-row lg:items-center lg:justify-between">
+    <div className="flex flex-col items-center gap-8 lg:flex-row lg:items-center lg:justify-center lg:gap-32">
       <div className="relative">
         <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`} className="overflow-visible">
           <defs>

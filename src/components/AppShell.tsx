@@ -11,9 +11,11 @@ import {
   PenLine,
   RefreshCcw,
   Target,
+  Sun,
 } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { useAppState } from "../context/AppState";
+import { useTheme } from "../context/ThemeContext";
 import { AmbientBackground } from "./AmbientBackground";
 import { FloatingAssistant } from "./FloatingAssistant";
 import { FocusMode } from "./FocusMode";
@@ -34,6 +36,17 @@ export function AppShell({ children }: { children: ReactNode }) {
   const compact = focus || mode === "practice" || mode === "chat";
   const shellWidth = compact ? "76px" : "248px";
   const logout = () => navigate("/");
+  
+  const { theme, setTheme } = useTheme();
+  const toggleTheme = () => {
+    if (theme === "dark") setTheme("light");
+    else if (theme === "light") setTheme("dark");
+    else {
+      const isSystemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      setTheme(isSystemDark ? "light" : "dark");
+    }
+  };
+  const isDarkMode = theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
 
   return (
     <div className="learning-root relative min-h-screen overflow-x-hidden">
@@ -93,6 +106,15 @@ export function AppShell({ children }: { children: ReactNode }) {
           >
             <Moon className="size-5 shrink-0 text-primary" />
             {!compact && <span className="truncate">Chế độ tập trung</span>}
+          </button>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="flex w-full items-center gap-3 rounded-xl border border-sidebar-border px-3 py-2.5 text-sm text-foreground transition-colors hover:bg-sidebar-accent"
+            title="Đổi giao diện"
+          >
+            {isDarkMode ? <Sun className="size-5 shrink-0 text-amber" /> : <Moon className="size-5 shrink-0 text-primary" />}
+            {!compact && <span className="truncate">{isDarkMode ? "Giao diện Sáng" : "Giao diện Tối"}</span>}
           </button>
           <button
             type="button"
