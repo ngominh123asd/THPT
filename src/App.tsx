@@ -44,25 +44,25 @@ function LandingPage() {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const navigate = useNavigate();
 
-  const openAuth = (mode: AuthMode = 'signup') => {
+  const openAuth = (mode: AuthMode = 'login') => {
     setAuthMode(mode);
     setIsAuthOpen(true);
   };
 
   return (
     <div className="app">
-      <Navbar onOpenAuth={() => openAuth('signup')} />
+      <Navbar onOpenAuth={() => openAuth('login')} />
       <main>
-        <Hero onOpenAuth={() => openAuth('signup')} />
+        <Hero onOpenAuth={() => openAuth('login')} />
         <PainPoints />
         <Features />
         <HowItWorks />
         <AITechnology />
         <Stats />
-        <Pricing onOpenAuth={() => openAuth('signup')} />
+        <Pricing onOpenAuth={() => openAuth('login')} />
         <FAQ />
       </main>
-      <Footer onOpenAuth={() => openAuth('signup')} />
+      <Footer onOpenAuth={() => openAuth('login')} />
       <AuthModal
         initialMode={authMode}
         isOpen={isAuthOpen}

@@ -31,7 +31,7 @@ export default function Features() {
             {/* Radar Chart Visual */}
             <div className="bento-visual">
               <div className="radar-chart">
-                <svg viewBox="0 0 200 200">
+                <svg viewBox="0 0 200 200" style={{ overflow: 'visible' }}>
                   {/* Grid */}
                   {[80, 60, 40, 20].map((r) => (
                     <polygon
