@@ -1,4 +1,8 @@
-export default function Hero() {
+type HeroProps = {
+  onOpenAuth: () => void;
+};
+
+export default function Hero({ onOpenAuth }: HeroProps) {
   const miniChartBars = [35, 45, 30, 55, 70, 50, 80, 65, 90, 75];
 
   return (
@@ -31,7 +35,7 @@ export default function Hero() {
             </p>
 
             <div className="hero-actions">
-              <button className="btn-primary">
+              <button className="btn-primary" type="button" onClick={onOpenAuth}>
                 <span>
                   Bắt đầu miễn phí
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

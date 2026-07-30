@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react';
 
-export default function Navbar() {
+type NavbarProps = {
+  onOpenAuth: () => void;
+};
+
+export default function Navbar({ onOpenAuth }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -28,7 +32,9 @@ export default function Navbar() {
           <a href="#technology">Công nghệ</a>
           <a href="#pricing">Bảng giá</a>
           <a href="#faq">FAQ</a>
-          <a href="#" className="navbar-cta">Bắt đầu miễn phí</a>
+          <button type="button" className="navbar-cta" onClick={onOpenAuth}>
+            Bắt đầu miễn phí
+          </button>
         </div>
 
         <button className="navbar-mobile-toggle" aria-label="Toggle menu">

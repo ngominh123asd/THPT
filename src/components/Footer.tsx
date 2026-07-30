@@ -1,6 +1,10 @@
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
-export default function Footer() {
+type FooterProps = {
+  onOpenAuth: () => void;
+};
+
+export default function Footer({ onOpenAuth }: FooterProps) {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
 
   return (
@@ -18,7 +22,7 @@ export default function Footer() {
               Bắt đầu miễn phí ngay hôm nay.
             </p>
             <div className="cta-buttons">
-              <button className="btn-primary">
+              <button className="btn-primary" type="button" onClick={onOpenAuth}>
                 <span>
                   Bắt đầu miễn phí
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

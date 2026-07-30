@@ -41,7 +41,11 @@ const plans = [
   },
 ];
 
-export default function Pricing() {
+type PricingProps = {
+  onOpenAuth: () => void;
+};
+
+export default function Pricing({ onOpenAuth }: PricingProps) {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
 
   return (
@@ -85,7 +89,9 @@ export default function Pricing() {
                   </div>
                 ))}
               </div>
-              <button className={`pricing-btn ${plan.btnClass}`}>{plan.btnText}</button>
+              <button className={`pricing-btn ${plan.btnClass}`} type="button" onClick={onOpenAuth}>
+                {plan.btnText}
+              </button>
             </div>
           ))}
         </div>
