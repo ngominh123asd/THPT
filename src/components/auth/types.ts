@@ -1,5 +1,5 @@
 export type AuthMode = 'login' | 'signup';
-export type AuthRole = 'student' | 'teacher' | 'parent';
+export type AuthRole = 'student' | 'teacher' | 'parent' | 'admin';
 
 export type AuthModalProps = {
   isOpen: boolean;
