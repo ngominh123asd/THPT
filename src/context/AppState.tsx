@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { learner } from "../data/learner";
 import type { Learner } from "../data/types";
 
-export type Mode = "home" | "practice" | "chat" | "essay" | "review" | "dna" | "career";
+export type Mode = "home" | "practice" | "chat" | "essay" | "review" | "dna" | "career" | "mock-exam";
 
 type AppStateValue = {
   learner: Learner;

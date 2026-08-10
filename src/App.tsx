@@ -20,6 +20,7 @@ import { EssayPage } from './features/essay/EssayPage';
 import { HomePage } from './features/home/HomePage';
 import { MistakesPage } from './features/mistakes/MistakesPage';
 import { PracticePage } from './features/practice/PracticePage';
+import { MockExamPage } from './features/mock-exam/MockExamPage';
 import { ThemeProvider } from './context/ThemeContext';
 import './App.css';
 
@@ -97,6 +98,7 @@ function DashboardRoutes() {
           <Route index element={<HomePage />} />
           <Route path="learning-dna" element={<LearningDNAPage />} />
           <Route path="practice" element={<PracticePage />} />
+          <Route path="mock-exam/*" element={<MockExamPage />} />
           <Route path="chat" element={<ChatPage />} />
           <Route path="essay" element={<EssayPage />} />
           <Route path="mistakes" element={<MistakesPage />} />

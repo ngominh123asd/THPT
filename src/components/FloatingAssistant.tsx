@@ -18,6 +18,9 @@ export function FloatingAssistant() {
   const [open, setOpen] = useState(false);
   const hints = CONTEXT_HINTS[mode] ?? CONTEXT_HINTS.home;
 
+  // Hide during mock exam to avoid overlap and maintain exam simulation
+  if (mode === "mock-exam") return null;
+
   return (
     <div className="fixed right-6 bottom-6 z-[60]">
       <AnimatePresence>

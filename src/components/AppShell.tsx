@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import {
   BrainCircuit,
   Compass,
+  FileText,
   Flame,
   Home,
   LogOut,
@@ -24,6 +25,7 @@ const NAV = [
   { to: "/dashboard", label: "Trang chủ", icon: Home },
   { to: "/dashboard/learning-dna", label: "Learning DNA", icon: BrainCircuit },
   { to: "/dashboard/practice", label: "Luyện tập", icon: Target },
+  { to: "/dashboard/mock-exam", label: "Thi thử THPT", icon: FileText },
   { to: "/dashboard/chat", label: "Trợ lý AI", icon: MessageSquare },
   { to: "/dashboard/essay", label: "Viết luận", icon: PenLine },
   { to: "/dashboard/mistakes", label: "Ôn lỗi sai", icon: RefreshCcw },
@@ -33,7 +35,7 @@ const NAV = [
 export function AppShell({ children }: { children: ReactNode }) {
   const { focus, setFocus, learner, mode } = useAppState();
   const navigate = useNavigate();
-  const compact = focus || mode === "practice" || mode === "chat";
+  const compact = focus || mode === "practice" || mode === "chat" || mode === "mock-exam";
   const shellWidth = compact ? "76px" : "248px";
   const logout = () => navigate("/");
   
