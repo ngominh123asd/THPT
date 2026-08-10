@@ -13,6 +13,8 @@ import Footer from './components/Footer';
 import { AppShell } from './components/AppShell';
 import AuthModal, { type AuthMode, type AuthRole } from './components/AuthModal';
 import { AppStateProvider } from './context/AppState';
+import { ThemeProvider } from './context/ThemeContext';
+import { AdminPage } from './features/admin/AdminPage';
 import { CareerPage } from './features/career/CareerPage';
 import { ChatPage } from './features/chat/ChatPage';
 import { LearningDNAPage } from './features/dna/LearningDNAPage';
@@ -21,21 +23,21 @@ import { HomePage } from './features/home/HomePage';
 import { MistakesPage } from './features/mistakes/MistakesPage';
 import { PracticePage } from './features/practice/PracticePage';
 import { MockExamPage } from './features/mock-exam/MockExamPage';
-import { ThemeProvider } from './context/ThemeContext';
 import './App.css';
 
 const ROLE_ROUTES: Record<AuthRole, string> = {
   student: '/dashboard',
   teacher: '/teacher-dashboard',
   parent: '/parent-dashboard',
+  admin: '/admin-dashboard',
 };
 
-const ROLE_TITLES: Record<Exclude<AuthRole, 'student'>, string> = {
+const ROLE_TITLES: Record<Exclude<AuthRole, 'student' | 'admin'>, string> = {
   teacher: 'Dashboard giáo viên',
   parent: 'Dashboard phụ huynh',
 };
 
-const ROLE_DESCRIPTIONS: Record<Exclude<AuthRole, 'student'>, string> = {
+const ROLE_DESCRIPTIONS: Record<Exclude<AuthRole, 'student' | 'admin'>, string> = {
   teacher: 'Khu vực tạm để bạn gắn dashboard quản lý lớp, bài tập và tiến độ học sinh.',
   parent: 'Khu vực tạm để bạn gắn dashboard theo dõi tiến độ, lịch học và báo cáo của con.',
 };
@@ -77,7 +79,7 @@ function LandingPage() {
   );
 }
 
-function RoleDashboardPlaceholder({ role }: { role: Exclude<AuthRole, 'student'> }) {
+function RoleDashboardPlaceholder({ role }: { role: Exclude<AuthRole, 'student' | 'admin'> }) {
   return (
     <main className="role-dashboard-placeholder">
       <section>
@@ -117,6 +119,7 @@ function App() {
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/dashboard/*" element={<DashboardRoutes />} />
+          <Route path="/admin-dashboard" element={<AdminPage />} />
           <Route path="/teacher-dashboard" element={<RoleDashboardPlaceholder role="teacher" />} />
           <Route path="/parent-dashboard" element={<RoleDashboardPlaceholder role="parent" />} />
           <Route path="*" element={<Navigate to="/" replace />} />
